@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenny Félicien · Portfolio</title>
+<meta name="description" content="Portfolio de Kenny Félicien, développeur d'applications (BTS SIO SLAM, Licence informatique Cnam).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct, confiant, technique sans jargon — un étudiant dev qui montre ce qu'il a livré.
+   IDEA: le portfolio se comporte comme un terminal : on l'interroge, il répond, puis la page déroule le détail.
+   PICTURE: un vrai terminal interactif dans l'en-tête (commandes help, projets, stages, contact…).
+   COLOUR and TYPE: noir et blanc + un aplat menthe #b8f5d0 ; la nuit, fond noir et menthe en encre. Space Grotesk 700 + Inter, mono seulement dans le terminal.
+   LAYOUT: héros en deux moitiés (aplat menthe avec le nom / terminal), puis bandes pleine largeur, contenu ≤ 1240px, empilé sous 600px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#5a5a5a,#a3a3a3);
+  --line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f5f5f3,#151515);
+  --mint:#b8f5d0;--field:light-dark(#b8f5d0,#0b0b0b);--fieldInk:light-dark(#0b0b0b,#b8f5d0);
+  --term:#0b0b0b;--termInk:#e8e8e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px);border-top:1px solid var(--line)}
+.lead{color:var(--mute);font-size:17px;margin-bottom:32px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:60px}
+.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap}
+.logo b{background:var(--mint);color:#0b0b0b;padding:2px 7px;border-radius:6px;margin-right:6px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--mute)}
+.links a:hover,.links a.on{color:var(--ink);background:var(--soft)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(88vh,760px)}
+.field{background:var(--field);color:var(--fieldInk);padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;gap:20px}
+.field h1{font-size:clamp(52px,8vw,104px);letter-spacing:-.02em}
+.field .role{font:500 clamp(18px,2vw,22px)/1.35 "Space Grotesk",sans-serif;max-width:30ch}
+.field p{max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid currentColor;background:transparent;color:inherit;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--fieldInk);color:var(--field);border-color:var(--fieldInk)}
+.btn:focus-visible,.links a:focus-visible,summary:focus-visible,#cmd:focus-visible{outline:3px solid #2bb673;outline-offset:2px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.status i{width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 4px rgba(31,157,85,.2)}
+.termbox{padding:clamp(24px,4vw,56px) max(4vw,16px);display:flex;align-items:center;background:var(--bg)}
+.term{width:100%;background:var(--term);color:var(--termInk);border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px #2a2a2a;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#161616;border-bottom:1px solid #262626;font-size:13px;color:#8a8a8a}
+.bar span{width:12px;height:12px;border-radius:50%;background:#3a3a3a}.bar span:first-child{background:#ff5f57}.bar span:nth-child(2){background:#febc2e}.bar span:nth-child(3){background:#28c840}
+.bar em{font-style:normal;margin-left:10px}
+#out{height:clamp(300px,46vh,420px);overflow-y:auto;padding:16px 18px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .p{color:var(--mint)}#out .k{color:#7fd1ff}#out .d{color:#8a8a8a}
+#out button{font:inherit;color:#7fd1ff;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.input{display:flex;gap:10px;align-items:center;padding:10px 18px 16px}
+.input label{color:var(--mint);white-space:nowrap}
+#cmd{flex:1;background:transparent;border:0;color:#fff;font:16px "JetBrains Mono",monospace;padding:6px 0;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px}
+.chips button{font:13px "JetBrains Mono",monospace;background:#1c1c1c;color:#d6d6d6;border:1px solid #333;border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer}
+.chips button:hover{border-color:var(--mint);color:var(--mint)}
+/* profil */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.now::before{background:var(--mint);border-color:#0b0b0b}
+.when{font-size:14px;color:var(--mute);font-weight:500;white-space:nowrap}
+.tl h3{margin:2px 0 4px}
+.tl p{color:var(--mute);margin:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.fact{background:var(--soft);border-radius:12px;padding:16px}
+.fact b{display:block;font:700 15px "Space Grotesk",sans-serif;margin-bottom:2px}
+.fact span{font-size:14px;color:var(--mute)}
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 48px}
+.sk{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk b{font-weight:600}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:99px;transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.sk small{font-size:13px;color:var(--mute);width:7.5em;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.tag.m{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
+.sub{font:700 15px "Space Grotesk",sans-serif;margin:32px 0 8px}
+/* cartes stages + projets */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.org{font-size:14px;font-weight:600;color:var(--mute)}
+.card ul{margin:0;padding-left:18px;color:var(--mute)}
+.card li{margin-bottom:4px}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px;display:flex;align-items:center;border-radius:6px}
+details[open] summary{margin-bottom:8px}
+.doc{display:flex;flex-wrap:wrap;gap:8px}
+.doc a{font-size:14px;text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+.doc a:hover{border-color:var(--ink)}
+.doc a::after{content:"↗";margin-left:6px;color:var(--mute)}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:32px 0;border-bottom:1px solid var(--line)}
+.proj:last-child{border-bottom:0}
+.proj .num{font:700 15px "Space Grotesk",sans-serif;color:var(--mute)}
+.proj h3{font-size:clamp(24px,2.6vw,30px);margin:6px 0 10px}
+.proj ul{margin:0;padding-left:18px;color:var(--mute)}
+.proj li{margin-bottom:6px}
+/* veille */
+.veille{background:var(--field);color:var(--fieldInk)}
+.veille .lead{color:inherit;opacity:.8}
+.vcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:8px}
+.vcol{background:light-dark(rgba(255,255,255,.55),#151515);border-radius:14px;padding:20px}
+.vcol h3{font-size:18px;margin-bottom:8px}
+.vcol p{font-size:15px;margin:0}
+.src{margin-top:24px;font-size:15px}
+.src a{text-underline-offset:3px}
+.feed{margin-top:16px;background:light-dark(#fff,#151515);border-radius:14px;padding:20px}
+.feedhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.feedhead h3{font-size:18px}.feedhead a{font-size:14px;text-underline-offset:3px}
+.feednote{font-size:14px;opacity:.75}
+.feedbox iframe{border-radius:10px;background:#fff}
+/* grille E5 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid #2bb673;outline-offset:2px}
+.filters b{font-weight:600;margin-left:6px;opacity:.6}
+.e5wrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto;max-width:100%}
+.e5{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+.e5 th,.e5 td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.e5 thead th{font-weight:600;font-size:13px;color:var(--mute);background:var(--soft);vertical-align:bottom}
+.e5 thead th.c{text-align:center;width:9%;line-height:1.3}
+.e5 thead th.c.hl{color:var(--ink);background:var(--mint);color:#0b0b0b}
+.e5 td.c{text-align:center}
+.e5 td.c i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.e5 td.c.hl{background:color-mix(in srgb,var(--mint) 35%,transparent)}
+.e5 td.c.hl i{background:#0b0b0b;box-shadow:0 0 0 4px var(--mint)}
+.e5 .grp td{background:var(--soft);font:700 15px "Space Grotesk",sans-serif;color:var(--ink)}
+.e5 tr.dim td:not(.c){opacity:.35}.e5 tr.dim td.c i{opacity:.25}
+.e5 .t{font-weight:500}.e5 .t a{margin-left:8px;font-size:13px;color:var(--mute);white-space:nowrap}
+.e5 .w{white-space:nowrap;color:var(--mute)}
+.e5 th:first-child,.e5 td:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+.e5 thead th:first-child,.e5 .grp td:first-child{background:var(--soft)}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.mail{font:700 clamp(24px,3.6vw,44px)/1.1 "Space Grotesk",sans-serif;overflow-wrap:anywhere;margin:8px 0 20px;display:block}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.field{padding-top:56px}.two,.contact,.proj{grid-template-columns:1fr}}
+@media(max-width:600px){.logo span{display:none}.facts{grid-template-columns:1fr}.sk{grid-template-columns:6em minmax(0,1fr)}.sk small{grid-column:2;text-align:left;width:auto;margin-top:-8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.meter i{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale"><div class="wrap">
+  <a class="logo" href="#top"><b>KF</b><span>Kenny Félicien</span></a>
+  <div class="links">
+    <a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#stages">Expériences</a><a href="#projets">Projets</a><a href="#veille">Veille</a><a href="#e5">Grille E5</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="field">
+    <span class="status"><i></i>Licence informatique au Cnam · 2026–2027</span>
+    <h1>Kenny<br>Félicien</h1>
+    <div class="role">Développeur d'applications — BTS SIO option SLAM</div>
+    <p>Autonome et enthousiaste, je conçois des applications qui remplacent les tâches manuelles : de l'app Power Platform livrée à la SNCF aux scripts d'automatisation écrits chez Sidetrade.</p>
+    <div class="cta">
+      <a class="btn solid" href="#projets">Voir mes projets</a>
+      <a class="btn" href="#contact">Me contacter</a>
+    </div>
+  </div>
+  <div class="termbox">
+    <div class="term" role="region" aria-label="Terminal interactif">
+      <div class="bar"><span></span><span></span><span></span><em>kenny@portfolio: ~</em></div>
+      <div id="out" aria-live="polite"></div>
+      <form class="input" id="tf" autocomplete="off">
+        <label for="cmd">kenny@portfolio:~$</label>
+        <input id="cmd" spellcheck="false" placeholder="tape help" aria-label="Commande">
+      </form>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="profil"><div class="wrap two">
+  <div class="reveal">
+    <h2>Profil</h2>
+    <p class="lead">Mon objectif : devenir ingénieur. J'aime apprendre, comprendre comment les choses fonctionnent et résoudre des problèmes concrets avec du code.</p>
+    <p>Après un bac scientifique (maths, physique-chimie), j'ai choisi le BTS SIO option SLAM pour la conception, le développement et la maintenance d'applications métier. Je poursuis aujourd'hui en Licence informatique au Cnam, tout en encadrant une équipe chez Cojean.</p>
+    <div class="facts">
+      <div class="fact"><b>Paris</b><span>Île-de-France</span></div>
+      <div class="fact"><b>Langues</b><span>Français natif · Anglais B1 · Espagnol débutant</span></div>
+      <div class="fact"><b>Méthodes</b><span>Scrum, Git/GitHub, UML/MCD</span></div>
+      <div class="fact"><b>Certifications</b><span>PIX · Attestation cybersécurité</span></div>
+    </div>
+    <div class="cta" style="margin-top:20px">
+      <a class="btn" href="docs/cv-kenny-felicien.pdf">Télécharger mon CV ↗</a>
+    </div>
+  </div>
+  <div class="reveal">
+    <h3 class="sub" style="margin-top:0">Parcours</h3>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</div></section>
+
+<section class="band" id="competences"><div class="wrap">
+  <div class="reveal">
+    <h2>Compétences</h2>
+    <p class="lead">Programmation, bases de données et gestion de projet — avec une vraie expérience du low-code en grande entreprise.</p>
+  </div>
+  <div class="skills reveal" id="skills"></div>
+  <div class="two reveal">
+    <div>
+      <h3 class="sub">Outils & environnements</h3>
+      <div class="tags" id="tools"></div>
+    </div>
+    <div>
+      <h3 class="sub">Savoir-être</h3>
+      <div class="tags" id="soft"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="stages"><div class="wrap">
+  <div class="reveal">
+    <h2>Expériences</h2>
+    <p class="lead">Deux stages techniques, deux immersions, et un poste de manager en parallèle des études.</p>
+  </div>
+  <div class="cards" id="xp"></div>
+</div></section>
+
+<section class="band" id="projets"><div class="wrap">
+  <div class="reveal">
+    <h2>Projets</h2>
+    <p class="lead">Une application lourde, une application web et un jeu : trois façons de livrer du logiciel.</p>
+  </div>
+  <div id="pj"></div>
+</div></section>
+
+<section class="band veille" id="veille"><div class="wrap">
+  <div class="reveal">
+    <h2>Veille technologique : l'IA dans les jeux vidéo</h2>
+    <p class="lead">Le jeu vidéo passe du « produit fini » au « monde vivant ». Je suis le sujet côté joueurs, côté studios, et ce qui vient ensuite.</p>
+  </div>
+  <div class="vcols reveal" id="vcols"></div>
+  <div class="feed reveal">
+    <div class="feedhead"><h3>Ma veille en direct</h3><a href="https://jagouroskour.github.io/veille-ia/">Ouvrir le flux en plein écran ↗</a></div>
+    <div class="feedbox">
+      <p class="feednote">Flux RSS « IA et jeux vidéo », mis à jour automatiquement. S'il ne s'affiche pas ici, <a href="https://jagouroskour.github.io/veille-ia/">ouvrez-le directement</a>.</p>
+      <script src="https://feed.mikle.com/js/fw-loader.js" preloader-text="Chargement du flux..." data-fw-param="177492"></script>
+    </div>
+  </div>
+  <p class="src reveal">Sources :<a href="https://www.nvidia.com/fr-fr/use-cases/digital-humans/">NVIDIA ACE</a>, <a href="https://www.frandroid.com/tag/nvidia-dlss">Frandroid (DLSS)</a>, <a href="https://www.masolutionformation.com/neo-npc-ubisoft/">Ubisoft NEO</a>, <a href="https://www.nexa.fr/blog/comprendre-lintelligence-artificielle-dans-les-jeux-videos">Nexa</a></p>
+</div></section>
+
+<section class="band" id="e5"><div class="wrap">
+  <div class="reveal">
+    <h2>Grille de compétences E5</h2>
+    <p class="lead">Mes 19 réalisations du BTS SIO, reliées aux six blocs de compétences de l'épreuve. Cliquez sur une compétence pour voir où je l'ai mise en œuvre.</p>
+  </div>
+  <div class="filters reveal" id="ef" role="group" aria-label="Filtrer par compétence"></div>
+  <div class="scroll reveal e5wrap"><table class="e5" id="et"></table></div>
+  <div class="doc reveal" style="margin-top:16px"><a href="docs/grille-e5.pdf">Tableau de synthèse officiel (PDF)</a></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div class="reveal">
+    <h2>Travaillons ensemble</h2>
+    <p class="lead" style="margin-bottom:0">Stage, alternance ou projet : écrivez-moi, je réponds rapidement.</p>
+    <a class="mail" href="mailto:kennyfelicien@gmail.com">kennyfelicien@gmail.com</a>
+    <div class="cta">
+      <button class="btn solid" id="copy" type="button" style="background:var(--ink);color:var(--bg);border-color:var(--ink)">Copier l'adresse</button>
+      <a class="btn" href="#e5">Grille de compétences E5</a>
+    </div>
+  </div>
+  <div class="reveal fact" style="padding:24px">
+    <b>En bref</b>
+    <span>BTS SIO SLAM · Licence informatique Cnam · Python, C#, PHP, SQL, Power FX · Stages SNCF et Sidetrade · Basé à Paris</span>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Kenny Félicien</span><span><a href="https://github.com/jagouroskour">github.com/jagouroskour</a> · Codé à la main · HTML, CSS, JavaScript</span></div></footer>
+
+<script>
+{
+const D='docs/';
+const parcours=[
+  {w:'2026 – 2027',t:'Licence informatique',o:'Cnam',now:1},
+  {w:'Depuis 07/2024',t:'Manager',o:'Cojean — management d\'équipe, caisses, production',now:1},
+  {w:'2024 – 2026',t:'BTS SIO option SLAM',o:'Lycée Louis Armand, Paris 15e'},
+  {w:'2021 – 2024',t:'Baccalauréat général',o:'Lycée Charles Péguy, Paris 11e — Maths, Physique-Chimie'}
+];
+const skills=[['Python',3],['C#',3],['PHP',3],['SQL',3],['Power FX',3],['JavaScript',2],['HTML & CSS',2],['Bash',1],['SharePoint',1]];
+const lvl=['','Débutant','Notions solides','Intermédiaire'];
+const tools=['Power Apps','Dataverse','Visual Studio','.NET / WinForms','MySQL','Git & GitHub','Linux','Windows','UML / MCD','Scrum'];
+const soft=['Apprentissage rapide','Communication','Esprit d\'équipe','Réactivité','Organisation','Adaptabilité','Autonomie'];
+const xp=[
+  {w:'12/2025 – 02/2026',t:'Application de suivi des livraisons',o:'SNCF — e.SNCF Solutions',k:1,
+   s:'Remplacer un suivi manuel (Excel, mails) par une application unique sur Microsoft Power Platform.',
+   l:['Cycle complet : conception UI/UX, logique métier, données','Tableau de bord dynamique, formulaires intelligents, formatage conditionnel des statuts','Règles de gestion en Power Fx (fonction Patch pour créer et modifier)','Données structurées et sécurisées sur Dataverse / SharePoint'],
+   d:[['Rapport de stage SNCF','rapport-stage-sncf.pdf']]},
+  {w:'05/2025 – 06/2025',t:'Automatisation & supervision',o:'Sidetrade — éditeur SaaS',k:1,
+   s:'Outils de détection de dysfonctionnements pour sécuriser les infrastructures.',
+   l:['Script Bash de surveillance de l\'espace disque avec alertes par niveau de criticité','Script Python comparant des configurations réseau YAML et vérifiant les IP clients (Zscaler)','Hackathon SpringHack2025 en équipe de six : IA de traitement de factures par prompts optimisés'],
+   d:[['Scripts Bash','sidetrade-scripts-bash.pdf'],['Prompt hackathon','sidetrade-hackathon-prompt.pdf'],['Script Python','sidetrade-script-python.pdf'],['Rapport de stage','rapport-stage-sidetrade.pdf']]},
+  {w:'Stage d\'observation',t:'Immersion datacenter',o:'Sidetrade',
+   s:'Une semaine au cœur de l\'infrastructure d\'une entreprise informatique.',
+   l:['Intervention d\'urgence après une coupure de courant générale','Diagnostic de panne et remise en marche des serveurs','Réunions de projet en anglais avec des équipes internationales'],d:[]},
+  {w:'12/2022',t:'Immersion associative',o:'Emmaüs',
+   s:'Découverte du fonctionnement d\'une grande association humanitaire.',
+   l:['Accueil et conseil des clients, organisation du magasin','Travail en équipe avec des bénévoles','Écoute, patience et adaptation rapide'],d:[]}
+];
+const pj=[
+  {t:'PharmaSI',st:'Application lourde · C# / .NET',tags:['C#','WinForms','ADO.NET','MySQL','UML','Scrum','GitHub'],
+   s:'Application pour un laboratoire pharmaceutique : centraliser les comptes-rendus des visiteurs médicaux et permettre aux délégués et responsables de secteur de superviser leurs équipes.',
+   l:['Programmation orientée objet, interface multi-fenêtres (authentification, saisie, consultation)','Sécurité : mots de passe hachés, requêtes protégées contre l\'injection SQL','Base MySQL modélisée (MCD, diagramme de classes UML), affichage via DataReader et DataGridView','Méthode Scrum en 6 sprints, daily meetings, versionnage GitHub'],
+   d:'pharmasi-fiche.pdf',g:'https://github.com/jagouroskour/PharmaSI'},
+  {t:'Gestion de supermarché',st:'Application web · PHP / MySQL',tags:['PHP','HTML','CSS','MySQL','Sessions'],
+   s:'Plateforme web qui centralise ventes, clients et stocks d\'un supermarché sur une seule solution.',
+   l:['Modules Ventes, Stocks et Facturation, logique métier en PHP','Réassort automatique : détection des seuils critiques et génération des commandes','Factures générées et historisées après chaque transaction','Authentification par rôles et contrôle de l\'intégrité des saisies'],
+   d:'supermarche-fiche.pdf',g:'https://github.com/jagouroskour/Supermarcher'},
+  {t:'Robin Hood\'s Challenge',st:'Jeu web · JavaScript',tags:['JavaScript','HTML','CSS','Animations'],
+   s:'Jeu de tir à l\'arc dans le navigateur, avec physique simple (vent, trajectoire) et système de score.',
+   l:['Trajectoire de la flèche calculée en JavaScript, vent dynamique qui dévie le tir','Score selon l\'écart entre l\'impact et le centre de la cible, parties en plusieurs flèches','Synchronisation des animations CSS (rose des vents) et de la logique de jeu'],
+   d:'robin-hood-fiche.pdf'}
+];
+const veille=[
+  ['Pour les joueurs','Des PNJ qui dialoguent librement grâce aux LLM (NVIDIA ACE), des scénarios et une difficulté qui s\'adaptent au style de jeu, et le DLSS 4 qui multiplie les FPS par reconstruction d\'image.'],
+  ['Pour les studios','Génération d\'environnements, de textures et d\'animations (NVIDIA Omniverse), dialogues à branches infinies, et tests automatisés qui simulent des millions de parties pour traquer les bugs.'],
+  ['Et demain','Des mondes autonomes : un RPG où chaque habitant a sa propre mémoire, un FPS où les ennemis inventent de nouvelles stratégies collectives au fil des parties.']
+];
+const comps=['Gérer le patrimoine informatique','Répondre aux incidents et demandes','Développer la présence en ligne','Travailler en mode projet','Mettre à disposition un service','Organiser son développement pro'];
+const compShort=['Patrimoine','Incidents','Présence en ligne','Mode projet','Service','Dév. pro'];
+const e5=[
+  ['Réalisations en cours de formation'],
+  ['Jeu de tir sur une cible (HTML, CSS, JavaScript)','22/01/2025 – 21/03/2025','100001','robin-hood-fiche.pdf'],
+  ['Création de formulaires (HTML, CSS, PHP)','01/2025 – 05/2026','100000'],
+  ['Création et gestion de base de données (SQL)','01/2025 – 05/2026','100001'],
+  ['Gestionnaire libre de parc informatique (GLPI)','09/2025 – 11/2025','110001'],
+  ['Portfolio','09/2024 – 05/2026','001011'],
+  ['Gestion d\'un supermarché (PHP, SQL)','09/2025 – 05/2026','101011','supermarche-fiche.pdf'],
+  ['Création et gestion de machines virtuelles (Debian, Ubuntu)','09/2024 – 08/2025','100000'],
+  ['Travaux pratiques (Cisco Packet Tracer, Linux)','09/2024 – 06/2025','100011'],
+  ['PharmaSI, application de rapports de visite (C#, SQL)','depuis 10/2025','110111','pharmasi-fiche.pdf'],
+  ['Stage de première année · Sidetrade'],
+  ['Script de vérification de la taille d\'un disque serveur','05/2025 – 06/2025','100011','sidetrade-scripts-bash.pdf'],
+  ['Script de vérification de l\'existence de nodes sur un serveur','05/2025 – 06/2025','100011','sidetrade-scripts-bash.pdf'],
+  ['Projet hackathon en 3 jours','05/2025 – 06/2025','000101','sidetrade-hackathon-prompt.pdf'],
+  ['Prompts de traitement automatique des mails clients','05/2025 – 06/2025','110101','sidetrade-hackathon-prompt.pdf'],
+  ['Script Python de vérification d\'adresses IP entre deux fichiers','05/2025 – 06/2025','100011','sidetrade-script-python.pdf'],
+  ['Stage de deuxième année · SNCF'],
+  ['Application de suivi des livraisons','15/12/2025 – 06/02/2026','111111','rapport-stage-sncf.pdf'],
+  ['Automatisation de la logique métier (Power Fx)','15/12/2025 – 06/02/2026','011011','rapport-stage-sncf.pdf'],
+  ['Conception et structure de la base Dataverse','15/12/2025 – 06/02/2026','111101','rapport-stage-sncf.pdf'],
+  ['Conception UI/UX et ergonomie de l\'interface','15/12/2025 – 06/02/2026','000111','rapport-stage-sncf.pdf'],
+  ['Tests et résolution de conflits de données','15/12/2025 – 06/02/2026','010011','rapport-stage-sncf.pdf']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+$('tl').innerHTML=parcours.map(p=>`<li class="${p.now?'now':''}"><span class="when">${esc(p.w)}</span><h3>${esc(p.t)}</h3><p>${esc(p.o)}</p></li>`).join('');
+$('skills').innerHTML=skills.map(([n,v])=>`<div class="sk"><b>${esc(n)}</b><div class="meter" role="img" aria-label="${esc(n)} : ${lvl[v]}"><i style="transform:scaleX(0)" data-v="${v/3}"></i></div><small>${lvl[v]}</small></div>`).join('');
+$('tools').innerHTML=tools.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+$('soft').innerHTML=soft.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+$('xp').innerHTML=xp.map(x=>`<article class="card reveal"><div class="top"><span class="org">${esc(x.o)}</span><span class="when">${esc(x.w)}</span></div><h3>${esc(x.t)}</h3><p style="margin:0">${esc(x.s)}</p>
+  <details${x.k?' open':''}><summary>Ce que j'ai fait</summary><ul>${x.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${x.d.length?`<div class="doc" style="margin-top:12px">${x.d.map(([n,u])=>`<a href="${D+u}">${esc(n)}</a>`).join('')}</div>`:''}</details></article>`).join('');
+$('pj').innerHTML=pj.map((p,i)=>`<article class="proj reveal"><div><span class="num">Projet ${i+1} · ${esc(p.st)}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="tags">${p.tags.map((t,j)=>`<span class="tag${j?'':' m'}">${esc(t)}</span>`).join('')}</div></div>
+  <div><ul>${p.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="doc" style="margin-top:14px"><a href="${D+p.d}">Fiche résumé</a>${p.g?`<a href="${p.g}">Code sur GitHub</a>`:''}</div></div></article>`).join('');
+$('vcols').innerHTML=veille.map(([h,t])=>`<div class="vcol"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
+
+/* grille E5 */
+const rows=e5.filter(r=>r.length>1);
+let sel=-1;
+const drawE5=()=>{
+  $('ef').innerHTML=`<button type="button" data-i="-1" aria-pressed="${sel<0}">Toutes<b>${rows.length}</b></button>`+comps.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${sel===i}" title="${esc(c)}">${esc(compShort[i])}<b>${rows.filter(r=>r[2][i]==='1').length}</b></button>`).join('');
+  $('et').innerHTML=`<thead><tr><th scope="col">Réalisation</th><th scope="col">Période</th>${comps.map((c,i)=>`<th scope="col" class="c${sel===i?' hl':''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>`+
+  e5.map(r=>r.length===1?`<tr class="grp"><td colspan="8">${esc(r[0])}</td></tr>`:
+    `<tr class="${sel>=0&&r[2][sel]!=='1'?'dim':''}"><td class="t">${esc(r[0])}${r[3]?`<a href="${D+r[3]}">doc ↗</a>`:''}</td><td class="w">${esc(r[1])}</td>${[...r[2]].map((v,i)=>`<td class="c${sel===i?' hl':''}">${v==='1'?`<i role="img" aria-label="${esc(comps[i])}"></i>`:''}</td>`).join('')}</tr>`).join('')+'</tbody>';
+};
+$('ef').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;drawE5()});
+drawE5();
+
+/* terminal */
+const out=$('out'),cmd=$('cmd');
+const go=id=>{const el=$(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const C={
+  help:()=>'Commandes disponibles :\n  <span class="k">whoami</span>      qui je suis\n  <span class="k">competences</span> ma stack\n  <span class="k">stages</span>      mes expériences\n  <span class="k">projets</span>     ce que j\'ai construit\n  <span class="k">veille</span>      ma veille techno\n  <span class="k">e5</span>          ma grille de compétences BTS\n  <span class="k">cv</span>          télécharger mon CV\n  <span class="k">contact</span>     me joindre\n  <span class="k">clear</span>       effacer l\'écran',
+  whoami:()=>'Kenny Félicien — développeur d\'applications.\nBTS SIO option SLAM, Licence informatique au Cnam (2026–2027).\nObjectif : devenir ingénieur. <button data-go="profil">→ voir le profil</button>',
+  competences:()=>skills.map(([n,v])=>`${n.padEnd(12)} ${'■'.repeat(v)}${'□'.repeat(3-v)}  <span class="d">${lvl[v]}</span>`).join('\n')+'\n<button data-go="competences">→ détail</button>',
+  stages:()=>xp.map(x=>`<span class="k">${esc(x.o.split(' —')[0])}</span>  ${esc(x.t)} <span class="d">(${esc(x.w)})</span>`).join('\n')+'\n<button data-go="stages">→ détail</button>',
+  projets:()=>pj.map((p,i)=>`[${i+1}] <span class="k">${esc(p.t)}</span>  <span class="d">${esc(p.st)}</span>`).join('\n')+'\n<button data-go="projets">→ voir les projets</button>',
+  veille:()=>'Sujet : l\'IA dans les jeux vidéo — PNJ génératifs, DLSS, tests automatisés.\n<button data-go="veille">→ lire la veille</button>',
+  e5:()=>`${rows.length} réalisations sur 6 blocs de compétences :\n`+comps.map((c,i)=>`  ${String(rows.filter(r=>r[2][i]==='1').length).padStart(2)}  ${c}`).join('\n')+'\n<button data-go="e5">→ voir la grille</button>',
+  cv:()=>'<a href="docs/cv-kenny-felicien.pdf" style="color:#7fd1ff">cv-kenny-felicien.pdf ↗</a>',
+  contact:()=>'email  : kennyfelicien@gmail.com\ngithub : <a href="https://github.com/jagouroskour" style="color:#7fd1ff">github.com/jagouroskour</a>\nville  : Paris\n<button data-go="contact">→ section contact</button>',
+  sudo:()=>'Bien tenté. Mais pour me recruter, pas besoin des droits root : tape <span class="k">contact</span>.',
+  ls:()=>'profil/  competences/  stages/  projets/  veille/  contact/'
+};
+const print=h=>{out.insertAdjacentHTML('beforeend',h+'\n');out.scrollTop=out.scrollHeight};
+const run=raw=>{
+  const c=raw.trim().toLowerCase().replace(/^cd\s+/,'').replace(/\/$/,'');
+  print(`<span class="p">kenny@portfolio:~$</span> ${esc(raw)}`);
+  if(!c)return;
+  if(c==='clear'){out.innerHTML='';return}
+  const alias={profil:'whoami',skills:'competences','compétences':'competences',experiences:'stages','expériences':'stages',projects:'projets',mail:'contact','?':'help',grille:'e5',bts:'e5'};
+  const f=C[c]||C[alias[c]];
+  print(f?f():`commande introuvable : ${esc(c)} — tape <span class="k">help</span>`);
+};
+$('chips').innerHTML=['whoami','projets','stages','e5','contact','help'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c)});
+$('tf').addEventListener('submit',e=>{e.preventDefault();run(cmd.value);cmd.value=''});
+out.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+const hist=[];let hi=0;
+cmd.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&cmd.value.trim()){hist.push(cmd.value);hi=hist.length}
+  if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);cmd.value=hist[hi]}
+  if(e.key==='ArrowDown'&&hist.length){e.preventDefault();hi=Math.min(hist.length,hi+1);cmd.value=hist[hi]||''}
+  if(e.key==='Tab'){e.preventDefault();const m=Object.keys(C).concat('clear').find(k=>k.startsWith(cmd.value.toLowerCase()));if(m)cmd.value=m}
+});
+/* intro tapée */
+const intro='whoami';let n=0;
+print('<span class="d">Bienvenue. Ce portfolio répond aux commandes — essaie les boutons ci-dessous.</span>\n');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){run(intro)}else{const t=setInterval(()=>{cmd.value=intro.slice(0,++n);if(n>=intro.length){clearInterval(t);setTimeout(()=>{run(intro);cmd.value=''},300)}},110)}
+
+/* copie email */
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('kennyfelicien@gmail.com');b.textContent='Adresse copiée ✓'}catch(_){b.textContent='kennyfelicien@gmail.com'}setTimeout(()=>b.textContent='Copier l\'adresse',2500)});
+
+/* apparitions + jauges + lien actif */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('.meter i').forEach(i=>i.style.transform=`scaleX(${i.dataset.v})`);io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('.links a')];
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
