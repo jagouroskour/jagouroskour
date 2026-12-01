@@ -1,4 +1,4 @@
-# Portfolio — Kenny Félicien
+# Portfolio — Kenny FELICIEN
 
 Site statique (HTML, CSS, JavaScript, sans framework).
 

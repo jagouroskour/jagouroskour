@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kenny Félicien · Portfolio</title>
-<meta name="description" content="Portfolio de Kenny Félicien, développeur d'applications (BTS SIO SLAM, Licence informatique Cnam).">
+<title>Kenny FELICIEN · Portfolio</title>
+<meta name="description" content="Portfolio de Kenny FELICIEN, développeur d'applications (BTS SIO SLAM, Licence informatique Cnam).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -160,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 
 <nav aria-label="Navigation principale"><div class="wrap">
-  <a class="logo" href="#top"><b>KF</b><span>Kenny Félicien</span></a>
+  <a class="logo" href="#top"><b>KF</b><span>Kenny FELICIEN</span></a>
   <div class="links">
     <a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#stages">Expériences</a><a href="#projets">Projets</a><a href="#veille">Veille</a><a href="#e5">Grille E5</a><a href="#contact">Contact</a>
   </div>
@@ -169,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <header class="hero" id="top">
   <div class="field">
     <span class="status"><i></i>Licence informatique au Cnam · 2026–2027</span>
-    <h1>Kenny<br>Félicien</h1>
+    <h1>Kenny<br>FELICIEN</h1>
     <div class="role">Développeur d'applications — BTS SIO option SLAM</div>
     <p>Autonome et enthousiaste, je conçois des applications qui remplacent les tâches manuelles : de l'app Power Platform livrée à la SNCF aux scripts d'automatisation écrits chez Sidetrade.</p>
     <div class="cta">
@@ -287,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Kenny Félicien</span><span><a href="https://github.com/jagouroskour">github.com/jagouroskour</a> · Codé à la main · HTML, CSS, JavaScript</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Kenny FELICIEN</span><span><a href="https://github.com/jagouroskour">github.com/jagouroskour</a> · Codé à la main · HTML, CSS, JavaScript</span></div></footer>
 
 <script>
 {
@@ -393,7 +393,7 @@ const out=$('out'),cmd=$('cmd');
 const go=id=>{const el=$(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 const C={
   help:()=>'Commandes disponibles :\n  <span class="k">whoami</span>      qui je suis\n  <span class="k">competences</span> ma stack\n  <span class="k">stages</span>      mes expériences\n  <span class="k">projets</span>     ce que j\'ai construit\n  <span class="k">veille</span>      ma veille techno\n  <span class="k">e5</span>          ma grille de compétences BTS\n  <span class="k">cv</span>          télécharger mon CV\n  <span class="k">contact</span>     me joindre\n  <span class="k">clear</span>       effacer l\'écran',
-  whoami:()=>'Kenny Félicien — développeur d\'applications.\nBTS SIO option SLAM, Licence informatique au Cnam (2026–2027).\nObjectif : devenir ingénieur. <button data-go="profil">→ voir le profil</button>',
+  whoami:()=>'Kenny FELICIEN — développeur d\'applications.\nBTS SIO option SLAM, Licence informatique au Cnam (2026–2027).\nObjectif : devenir ingénieur. <button data-go="profil">→ voir le profil</button>',
   competences:()=>skills.map(([n,v])=>`${n.padEnd(12)} ${'■'.repeat(v)}${'□'.repeat(3-v)}  <span class="d">${lvl[v]}</span>`).join('\n')+'\n<button data-go="competences">→ détail</button>',
   stages:()=>xp.map(x=>`<span class="k">${esc(x.o.split(' —')[0])}</span>  ${esc(x.t)} <span class="d">(${esc(x.w)})</span>`).join('\n')+'\n<button data-go="stages">→ détail</button>',
   projets:()=>pj.map((p,i)=>`[${i+1}] <span class="k">${esc(p.t)}</span>  <span class="d">${esc(p.st)}</span>`).join('\n')+'\n<button data-go="projets">→ voir les projets</button>',
